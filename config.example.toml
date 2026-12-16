@@ -1,0 +1,49 @@
+# remote-pc-mcp-rs example config.
+# Protect this file: tokens control this PC.
+# Default first-run config is simple mode (single_token, full access).
+# Everything below the simple section is opt-in hardening.
+
+bind = "127.0.0.1"   # localhost only; Tailscale Serve is the only door
+port = 8765
+audit_log = "audit.log"
+
+# --- Simple mode (default) -------------------------------------------------
+# One token, all 15 tools, no folder jail. Delete this line if you only
+# want per-client tokens below.
+single_token = "REPLACE-WITH-YOUR-TOKEN"
+# Access profile for the simple client: full (default) | standard | restricted
+# profile = "full"
+
+# --- Per-client tokens (opt-in) --------------------------------------------
+# Generate a token + hash with: remote-pc-mcp-rs gen-token
+# Only the hash goes in this file. The token itself goes to the agent.
+
+[[clients]]
+name = "juno"
+token_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+profile = "full"
+
+[[clients]]
+name = "instinct"
+token_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+profile = "standard"
+allowed_folders = ["C:\\ai-work\\instinct"]
+
+[[clients]]
+name = "claude"
+token_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+profile = "standard"
+allowed_folders = ["C:\\ai-work\\claude"]
+
+[[clients]]
+name = "chatgpt"
+token_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+profile = "restricted"
+allowed_folders = ["C:\\ai-work\\chatgpt"]
+
+# Custom tool list instead of a profile preset:
+# [[clients]]
+# name = "custom"
+# token_sha256 = "..."
+# allowed_tools = ["read_file", "list_directory", "system_info", "take_screenshot"]
+# allowed_folders = ["C:\\ai-work\\custom"]
